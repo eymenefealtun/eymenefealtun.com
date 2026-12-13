@@ -593,12 +593,48 @@ label.cc-row {
     font-size: 12px;
     color: #a9abad;
 }
-.cc-switch {
+.cc-control {
     flex-shrink: 0;
-    width: 20px;
-    height: 20px;
-    accent-color: #EDEEEF;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.cc-state {
+    font-size: 12px;
+    color: #a9abad;
+    min-width: 34px;
+    text-align: right;
+}
+/* Açık/kapalı anahtarı (checkbox'ın görünümü) */
+.cc-switch {
+    -webkit-appearance: none;
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 22px;
+    margin: 0;
+    border-radius: 11px;
+    background-color: #55585b;
     cursor: pointer;
+    transition: background-color 0.15s;
+}
+.cc-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #EDEEEF;
+    transition: transform 0.15s;
+}
+.cc-switch:checked {
+    background-color: #2f9e5b;
+}
+.cc-switch:checked::after {
+    transform: translateX(18px);
 }
 .cc-actions {
     display: flex;

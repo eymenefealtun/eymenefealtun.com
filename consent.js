@@ -25,6 +25,10 @@
             reject: 'Reddet',
             prefs: 'Tercihler',
             save: 'Seçimi kaydet',
+            acceptAll: 'Tümünü kabul et',
+            rejectAll: 'Tümünü reddet',
+            on: 'Açık',
+            off: 'Kapalı',
             necessaryTitle: 'Zorunlu',
             necessaryBody: 'Yalnızca bu tercihinizi tarayıcınızda saklar. Çerez değildir, sunucuya gönderilmez. Kapatılamaz.',
             alwaysOn: 'Her zaman açık',
@@ -42,6 +46,10 @@
             reject: 'Reject',
             prefs: 'Preferences',
             save: 'Save choice',
+            acceptAll: 'Accept all',
+            rejectAll: 'Reject all',
+            on: 'On',
+            off: 'Off',
             necessaryTitle: 'Strictly necessary',
             necessaryBody: 'Only stores this choice in your browser. It is not a cookie and is never sent to a server. Cannot be turned off.',
             alwaysOn: 'Always on',
@@ -168,7 +176,6 @@
         inner.appendChild(body);
 
         var prefs = el('div', { 'class': 'cc-prefs' });
-        if (!showPrefs) prefs.hidden = true;
 
         var rowN = el('div', { 'class': 'cc-row' });
         var rowNText = el('div');
@@ -183,23 +190,40 @@
         rowAText.appendChild(el('p', { 'class': 'cc-row-title' }, t.analyticsTitle));
         rowAText.appendChild(el('p', { 'class': 'cc-row-text' }, t.analyticsBody));
         rowA.appendChild(rowAText);
-        var box = el('input', { type: 'checkbox', id: 'cc-analytics', 'class': 'cc-switch' });
-        box.checked = !!(current && current.analytics); // önceden işaretli gelmez
-        rowA.appendChild(box);
+        // Açık/kapalı anahtarı; durumu yazıyla da gösterilir. Önceden açık gelmez.
+        var control = el('span', { 'class': 'cc-control' });
+        var state = el('span', { 'class': 'cc-state', 'aria-hidden': 'true' });
+        var box = el('input', { type: 'checkbox', role: 'switch', id: 'cc-analytics', 'class': 'cc-switch' });
+        box.checked = !!(current && current.analytics);
+        function syncState() { state.textContent = box.checked ? t.on : t.off; }
+        box.addEventListener('change', syncState);
+        syncState();
+        control.appendChild(state);
+        control.appendChild(box);
+        rowA.appendChild(control);
         prefs.appendChild(rowA);
         inner.appendChild(prefs);
 
         var actions = el('div', { 'class': 'cc-actions' });
-        var btnReject = el('button', { type: 'button', 'class': 'cc-btn' }, t.reject);
-        var btnPrefs = el('button', { type: 'button', 'class': 'cc-btn' }, showPrefs ? t.save : t.prefs);
-        var btnAccept = el('button', { type: 'button', 'class': 'cc-btn' }, t.accept);
+        var btnReject = el('button', { type: 'button', 'class': 'cc-btn' });
+        var btnPrefs = el('button', { type: 'button', 'class': 'cc-btn' });
+        var btnAccept = el('button', { type: 'button', 'class': 'cc-btn' });
+
+        // Tercihler açıkken butonlar "Tümünü reddet / Seçimi kaydet / Tümünü kabul et" olur;
+        // böylece anahtarın durumundan bağımsız ne yapacakları açıkça anlaşılır.
+        function setPrefsMode(open) {
+            prefs.hidden = !open;
+            btnReject.textContent = open ? t.rejectAll : t.reject;
+            btnPrefs.textContent = open ? t.save : t.prefs;
+            btnAccept.textContent = open ? t.acceptAll : t.accept;
+        }
+        setPrefsMode(!!showPrefs);
 
         btnReject.addEventListener('click', function () { choose(false); });
         btnAccept.addEventListener('click', function () { choose(true); });
         btnPrefs.addEventListener('click', function () {
             if (prefs.hidden) {
-                prefs.hidden = false;
-                btnPrefs.textContent = t.save;
+                setPrefsMode(true);
                 box.focus();
             } else {
                 choose(box.checked);
