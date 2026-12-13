@@ -1,3 +1,53 @@
+/* Poppins (SIL Open Font License, Resources/Fonts/OFL.txt) - siteden sunulur, Google'a istek gitmez */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('Resources/Fonts/poppins-400-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('Resources/Fonts/poppins-400-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('Resources/Fonts/poppins-600-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('Resources/Fonts/poppins-600-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('Resources/Fonts/poppins-700-latin-ext.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('Resources/Fonts/poppins-700-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @-webkit-keyframes rotating
 
 
@@ -437,4 +487,147 @@ body {
     transform: scale(1.02);
     transition-timing-function: cubic-bezier(.54, 1.5, .38, 1.11);
 
+}
+
+/* ---------- Alt bilgi ---------- */
+.siteFooter {
+    text-align: center;
+    margin-top: 40px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    color: #9a9c9f;
+}
+.siteFooter a, .linkButton {
+    color: #9a9c9f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.siteFooter a:hover, .linkButton:hover {
+    color: #EDEEEF;
+}
+.linkButton {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
+}
+.siteFooter span {
+    margin: 0 8px;
+}
+
+/* ---------- Çerez onay penceresi ---------- */
+.cc-banner {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
+    pointer-events: none;
+}
+.cc-inner {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 680px;
+    box-sizing: border-box;
+    background-color: #232527;
+    color: #EDEEEF;
+    border: 1px solid #3a3c3f;
+    border-radius: 17px;
+    padding: 18px 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+    font-family: 'Poppins', sans-serif;
+    text-align: left;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+}
+.cc-title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+}
+.cc-text {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #c9cbcd;
+}
+.cc-text a {
+    color: #EDEEEF;
+    text-underline-offset: 3px;
+}
+.cc-prefs {
+    margin-top: 14px;
+    border-top: 1px solid #3a3c3f;
+}
+.cc-prefs[hidden] {
+    display: none;
+}
+.cc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #3a3c3f;
+}
+label.cc-row {
+    cursor: pointer;
+}
+.cc-row-title {
+    margin: 0 0 2px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.cc-row-text {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #a9abad;
+}
+.cc-always {
+    flex-shrink: 0;
+    font-size: 12px;
+    color: #a9abad;
+}
+.cc-switch {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    accent-color: #EDEEEF;
+    cursor: pointer;
+}
+.cc-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+/* Üç buton bilerek birebir aynı görünür (KVKK Çerez Rehberi: eşit büyüklük ve renk). */
+.cc-btn {
+    flex: 1 1 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    border: 1px solid #55585b;
+    background-color: #313335;
+    color: #EDEEEF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cc-btn:hover {
+    background-color: #3d4042;
+}
+.cc-btn:focus-visible, .cc-switch:focus-visible, .linkButton:focus-visible, .cc-text a:focus-visible {
+    outline: 2px solid #EDEEEF;
+    outline-offset: 2px;
+}
+@media (max-width: 420px) {
+    .cc-actions {
+        flex-direction: column;
+    }
 }
